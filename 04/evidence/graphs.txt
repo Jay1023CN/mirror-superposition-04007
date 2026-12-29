@@ -1,0 +1,4 @@
+public comparator recomputed from supplied file
+#04007 vertices 5 bonds 4 degree-4 1 degrees [4, 1, 1, 1, 1]
+#04008 vertices 14 bonds 13 degree-4 4 degrees [4, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+PASS different degree sequences rule out a relabelling

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 708" width="1200" height="708" role="img" aria-labelledby="title desc">
+ <title id="title">分子实验台布局草图 · Molecular workbench layout</title>
+ <desc id="desc">A and B share a scale and have separate controls from the common camera. The sketch is not to scale.</desc>
+ <defs>
+  <style>
+    text{font-family:-apple-system,"Segoe UI","PingFang SC",sans-serif;fill:#142c2d}
+    .title{font-size:28px;font-weight:650}.head{font-size:20px;font-weight:610}.note{font-size:16px;fill:#435e5d}
+    .white{fill:#ebf8f6}.green{fill:#8de7ce}.name{font-size:19px;font-weight:650;text-anchor:middle;dominant-baseline:central}
+    .wire{stroke:#7faaa9;fill:none;stroke-width:1.5}.ruler{stroke:#cadae0;stroke-width:1.4;fill:none}
+  </style>
+  <g id="guide" class="wire" opacity=".53">
+   <circle r="152"/><path d="M0-152v10m0 284v10M-152 0h10m284 0h10"/>
+   <path d="M0-152v304m-152-152h304" stroke-dasharray="3 7" opacity=".5"/>
+  </g>
+  <g id="frame">
+   <use href="#guide"/>
+   <path d="M-87-78 87 78M-87 78 87-78" stroke="#b4c8d0" stroke-width="14" stroke-linecap="round"/>
+   <circle r="33" fill="#374459" stroke="#b1c8c8"/>
+   <circle cx="-87" cy="-78" r="27" fill="#3072c4"/><circle cx="87" cy="-78" r="36" fill="#be4429"/>
+   <circle cx="-87" cy="78" r="23" fill="#f6f7f6"/><circle cx="87" cy="78" r="32" fill="#158364"/>
+  </g>
+ </defs>
+ <rect width="1200" height="708" fill="#f6f5ee"/>
+ <text x="34" y="48" class="title">分子实验台</text>
+ <text x="202" y="48" class="head">Molecular workbench</text>
+ <text x="1166" y="46" text-anchor="end" class="note">布局草图，非测量图 · Layout only, not to scale</text>
+ <rect x="32" y="83" width="1136" height="504" fill="#fffefa" stroke="#bdcdc8"/>
+ <rect x="32" y="83" width="790" height="504" fill="#17323d"/>
+ <path d="M427 113v420" class="wire" stroke-dasharray="4 8"/>
+ <text x="58" y="125" class="white head">A　原件 · Original</text>
+ <text x="460" y="125" class="white head">B　镜像 · Mirror</text>
+ <use href="#frame" transform="translate(230 321)"/>
+ <use href="#frame" transform="translate(624 321) scale(-1 1)"/>
+ <g class="name">
+  <text x="230" y="321" class="white">C</text><text x="143" y="243" class="white">F</text>
+  <text x="317" y="243" class="white">Br</text><text x="143" y="399">H</text><text x="317" y="399" class="white">Cl</text>
+  <text x="624" y="321" class="white">C</text><text x="711" y="243" class="white">F</text>
+  <text x="537" y="243" class="white">Br</text><text x="711" y="399">H</text><text x="537" y="399" class="white">Cl</text>
+ </g>
+ <path d="M624 366v130H230v-30m-7 8 7-8 7 8" fill="none" stroke="#8de7ce" stroke-width="2" stroke-linejoin="round"/>
+ <text x="427" y="521" text-anchor="middle" class="note green">拖动中心碳叠合 · Drag B onto A</text>
+ <path d="M60 545h734" class="ruler" opacity=".4"/>
+ <text x="60" y="571" class="white note">旋转模型 · Model</text>
+ <text x="426" y="571" class="white note" text-anchor="middle">联动相机 · Camera</text>
+ <text x="795" y="571" class="white note" text-anchor="end">两点测距 · Distance</text>
+ <g transform="translate(848 0)">
+  <text y="126" class="head">对照样本 · Specimen</text>
+  <text y="165" class="head">CHBrClF　　 CH₂BrCl</text>
+  <path d="M0 193h292M0 272h292M0 316h292M0 360h292M0 404h292M0 448h292" stroke="#cad6d3"/>
+  <text y="229" class="head">逐点偏差 · Offsets</text>
+  <g class="note">
+   <text y="261" class="note">A / B</text><text x="83" y="261" class="note">投影</text><text x="153" y="261" class="note">纵深</text><text x="233" y="261" class="note">三维</text>
+   <text y="301">Br</text><text y="345">Cl</text><text y="389">F</text><text y="433">H</text>
+   <text y="480" class="note">单位为一根键 · Bond units</text>
+  </g>
+  <path d="M85 294h28m42 0h28m52 0h28M85 338h28m42 0h28m52 0h28M85 382h28m42 0h28m52 0h28M85 426h28m42 0h28m52 0h28" stroke="#65908b" stroke-width="2"/>
+  <rect y="517" width="292" height="46" rx="4" fill="#006856"/>
+  <text x="146" y="546" class="white note" text-anchor="middle">选择对应键 · Select a bond</text>
+ </g>
+ <text x="33" y="632" class="head">窄屏 · Small screens</text>
+ <text x="33" y="668" class="note">A、B、叠合共用一个视口，操作和读数放在下方。</text>
+ <text x="1167" y="668" class="note" text-anchor="end">Switch A, B and overlay in one viewport. Keep controls and readings below.</text>
+</svg>

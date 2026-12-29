@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="456" viewBox="0 0 960 456" role="img" aria-labelledby="title desc">
+ <title id="title">球棍模型标记 · Ball-and-stick markers</title>
+ <desc id="desc">Element names, colours, high-contrast symbols and relative rendering radii.</desc>
+ <style>
+  text{font-family:-apple-system,"Segoe UI","PingFang SC",sans-serif;fill:#162b2c;font-size:17px}
+  .head{font-weight:650;font-size:26px}.ball{fill:white;text-anchor:middle;font-weight:650}
+  .value{font-family:monospace;text-anchor:middle;font-size:16px}.middle{text-anchor:middle}
+ </style>
+ <rect width="960" height="456" fill="#fffefa"/>
+ <text x="24" y="43" class="head">元素标记 · Element markers</text>
+ <rect y="70" width="960" height="106" fill="#17323d"/>
+ <text x="24" y="128" fill="#fff" style="fill:white">常规 · Colour</text>
+ <g transform="translate(0 123)">
+  <circle cx="277" r="32.76" fill="#374459" stroke="#fff" stroke-opacity=".4"/><text x="277" y="6" class="ball">C</text>
+  <circle cx="428" r="38.88" fill="#be4429"/><text x="428" y="6" class="ball">Br</text>
+  <circle cx="579" r="35.28" fill="#158364"/><text x="579" y="6" class="ball">Cl</text>
+  <circle cx="730" r="29.28" fill="#3072c4"/><text x="730" y="6" class="ball">F</text>
+  <circle cx="881" r="24.36" fill="#f6f7f6"/><text x="881" y="6" class="middle">H</text>
+ </g>
+ <text x="24" y="208">颜色 · sRGB</text>
+ <g class="middle"><text x="277" y="208">#374459</text><text x="428" y="208">#be4429</text><text x="579" y="208">#158364</text><text x="730" y="208">#3072c4</text><text x="881" y="208">#f6f7f6</text></g>
+ <path d="M24 229H936M24 309H936M24 365H936" stroke="#c1ceca"/>
+ <text x="24" y="274">高对比 · Shape</text>
+ <g transform="translate(0 267)" fill="#0b2028">
+  <circle cx="277" r="6"/><path d="M428-14l14 14-14 14-14-14zM579-14l15 26h-30z"/>
+  <rect x="719" y="-11" width="22" height="22"/><circle cx="881" r="11" fill="none" stroke="#0b2028" stroke-width="3"/>
+ </g>
+ <text x="24" y="344">标记半径 · Radius</text>
+ <g class="middle"><text x="277" y="344">0.273</text><text x="428" y="344">0.324</text><text x="579" y="344">0.294</text><text x="730" y="344">0.244</text><text x="881" y="344">0.203</text></g>
+ <text x="24" y="400">始终保留元素名。同种氢用 H₁、H₂ 标明编号，沿用同一个圆形标记。</text>
+ <text x="24" y="429">Keep the element label. Use H₁ and H₂ for the two hydrogens with the same open-circle symbol.</text>
+</svg>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>分子镜像叠合实验</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="specimen.js"></script>
+  <script defer src="geometry.js"></script>
+  <script defer src="glass.js"></script>
+  <script defer src="drawing.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 2v20M3 6l5 3v8l-5 2zM21 6l-5 3v8l5 2z"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 3 9M3 4v6h6"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-shade" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18z"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="8.6"/><path d="M17 8Q23 9 23 12c0 4-10 6-17 4Q1 14 1 12q0-2 3-3m5 4-3 3 2 4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 1v11q0 1-1 1H3q-1 0-1-1V8q0-1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-measure" viewBox="0 0 24 24"><path d="M2 15 15 2l7 7L9 22zM6 11l3 3m0-6 2 2m1-5 3 3"/></symbol>
+    <symbol id="i-reverse" viewBox="0 0 24 24"><path d="m14 4 5 5-5 4M19 9H8a5 5 0 1 0 0 10h8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83q-1 .4-1 2M12 17v.1"/></symbol>
+  </svg>
+  <header>
+    <svg class="symbol" viewBox="0 0 48 40" aria-hidden="true">
+      <path d="M24 1v38M4 24 16 7l3 25zM44 24 32 7l-3 25z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <g fill="currentColor"><circle cx="4" cy="24" r="3.7"/><circle cx="44" cy="24" r="3.7"/><circle cx="16" cy="7" r="3.7"/><circle cx="32" cy="7" r="3.7"/><circle cx="19" cy="32" r="2.7"/><circle cx="29" cy="32" r="2.7"/></g>
+    </svg>
+    <h1 data-en="Molecular mirror lab">分子镜像叠合实验</h1>
+    <nav>
+      <button id="help" data-tip="实验说明与键盘操作|Guide and keyboard controls"><svg><use href="#i-help"/></svg></button>
+      <button id="contrast" aria-pressed="false" data-tip="高对比标记|High-contrast markers"><svg><use href="#i-shade"/></svg></button>
+      <button id="lang" data-tip="切换至英文|Switch to Chinese" data-en="中文">EN</button>
+      <span class="separator"></span>
+      <button id="reset" data-tip="恢复初态|Reset experiment"><svg><use href="#i-turn"/></svg><span data-en="Reset">重置</span></button>
+      <button id="save" data-tip="下载当前数据 JSON|Download current JSON"><svg><use href="#i-save"/></svg><span data-en="Export JSON">导出数据</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="studio">
+      <div class="top">
+        <div id="layout" class="segment">
+          <button id="split"><svg><use href="#i-mirror"/></svg><span data-en="Split">并排</span></button>
+          <button id="onlyA" data-tip="查看原件 A|Show original A">A</button>
+          <button id="onlyB" data-tip="查看镜像 B|Show mirror B">B</button>
+          <button id="overlay"><svg><use href="#i-stack"/></svg><span data-en="Overlay">叠合</span></button>
+        </div>
+        <div class="angles">
+          <button id="front" data-en="Start">初始视角</button>
+          <button id="end" data-tip="沿最大偏差方向看|Look down the largest offset" data-en="End-on">端视</button>
+          <button id="side" data-tip="从端视转过直角|Quarter turn from end-on" data-en="Side">侧视</button>
+          <button id="back" data-tip="相机转到背面|Turn camera to the back"><svg><use href="#i-reverse"/></svg>180°</button>
+        </div>
+      </div>
+      <div id="arena" role="application" tabindex="0" data-tip="分子实验台。按问号键查看操作|Molecular stage. Press ? for controls">
+        <svg id="desk" aria-hidden="true"></svg>
+        <canvas id="models" aria-hidden="true"></canvas>
+        <svg id="marks" aria-hidden="true"></svg>
+        <div id="gpu" hidden role="alert"><span data-en="WebGL 2 is unavailable. Enable graphics acceleration and reload.">未能启动 WebGL 2。请开启图形加速并重新加载。</span></div>
+      </div>
+      <div id="sweep" hidden>
+        <label for="angle" data-en="End-on">端视</label>
+        <input id="angle" data-tip="从端视转到侧视|Turn from end-on to side-on" type="range" min="0" max="90" step="1" value="0">
+        <span data-en="Side">侧视</span><output for="angle" id="degrees"></output>
+      </div>
+      <div id="twist" hidden>
+        <label for="roll"></label>
+        <input id="roll" type="range" min="-180" max="180" step="1" value="0" data-tip="绕锁定键旋转 B，0° 时第二根键对准|Twist B about the fixed bond. Zero aligns the second bond.">
+        <output for="roll" id="offset"></output>
+      </div>
+      <div id="caliper" hidden>
+        <select id="first" data-tip="测距起点|Measure from"></select>
+        <span class="join">—</span>
+        <select id="last" data-tip="测距终点|Measure to"></select>
+        <output id="length"></output>
+        <button id="clear" data-tip="清除测距|Clear measurement"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="bottom">
+        <div class="segment" id="tools">
+          <button id="spin"><svg><use href="#i-rotate"/></svg><span data-en="Model">转模型</span></button>
+          <button id="orbit"><svg><use href="#i-camera"/></svg><span data-en="Camera">转相机</span></button>
+          <button id="measure"><svg><use href="#i-measure"/></svg><span data-en="Measure">测距</span></button>
+        </div>
+        <span id="hint"></span>
+      </div>
+    </section>
+    <aside>
+      <section class="sample">
+        <div class="heading">
+          <h2 data-en="Specimen">对照样本</h2>
+          <button hidden id="rename"><svg><use href="#i-swap"/></svg><span data-en="Swap B labels">交换 B 的氢编号</span></button>
+        </div>
+        <div id="choice" class="segment">
+          <button id="four" data-tip="溴氯氟甲烷|Bromochlorofluoromethane">CHBrClF</button>
+          <button id="two" data-tip="把两台 F 都替换为 H|Replace F with H on both models">CH₂BrCl</button>
+        </div>
+      </section>
+      <section class="result">
+        <div class="heading">
+          <div class="segment" id="inspect">
+            <button id="distances" aria-controls="table" data-en="Offsets">逐点偏差</button>
+            <button id="predict" aria-controls="reason" data-en="Predict">做预测</button>
+          </div>
+          <div id="score"><strong>0</strong><span> / 4 </span><span data-en="matched">重合</span></div></div>
+        <div id="table">
+        <div class="pair legend">
+          <span data-en="Pair">配对</span>
+          <span data-en="Screen">投影</span>
+          <span data-en="Depth">纵深</span>
+          <span data-en="Space">三维</span>
+          <span data-en="Fit">对准</span>
+        </div>
+        <div id="rows"></div>
+        <p class="note" data-en="Distances in C–X units · Match at ≤ 10⁻⁵">以一根键为单位 · 三维偏差 ≤ 10⁻⁵ 算重合</p>
+        <button id="chirality"><span data-en="Orientation">有向三重积</span><span id="triple"></span><svg><use href="#i-help"/></svg></button>
+        </div>
+        <div id="reason" hidden>
+          <h2 id="ask" data-en="Can rotation alone match all four pairs?">仅靠旋转，四对原子能完全重合吗？</h2>
+          <div id="answers" role="group" aria-labelledby="ask">
+            <button id="yes" data-en="Yes">能</button>
+            <button id="no" data-en="No">不能</button>
+          </div>
+          <p id="clue"></p>
+          <section id="certificate" hidden>
+            <div id="verdict" aria-live="polite"></div>
+            <div id="values">
+              <div><span data-en="Current RMSD">当前均方根偏差</span><strong id="current"></strong></div>
+              <div><span data-en="Best possible">理论最小值</span><strong id="minimum"></strong></div>
+            </div>
+            <div id="gauge" aria-hidden="true"></div>
+            <p id="why"></p>
+            <button id="derivation"><span data-en="Why this limit?">最小值怎么算？</span><svg><use href="#i-help"/></svg></button>
+          </section>
+        </div>
+      </section>
+      <section class="action">
+        <p id="guide" aria-live="polite"></p>
+        <button id="next"><span></span><svg><use href="#i-next"/></svg></button>
+      </section>
+    </aside>
+  </main>
+  <dialog id="manual" aria-labelledby="title">
+    <div class="heading">
+      <h2 id="title" data-en="Lab guide">实验说明</h2>
+      <button id="close" data-tip="关闭|Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="explain"></div>
+  </dialog>
+  <noscript>需要 JavaScript 和 WebGL 2。 JavaScript and WebGL 2 required.</noscript>
+</body>
+</html>

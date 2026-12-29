@@ -1,0 +1,2 @@
+REJECT fixed-hydrogens.json  nonminimal element pairing  got 5.333333333333335  need 0.0 ± 1e-09
+REJECT reflection.json  B determinant (proper rotations only)  got -1  need 1 ± 1e-05

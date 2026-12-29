@@ -1,0 +1,8 @@
+PASS separate drags, carbon drag, orbit, local HTTP, reset, Br-Cl distance
+PASS alternate order, locked twist and Br/Cl alignment  F=H=1.63299316  RMSD=1.15470054
+PASS 0/45/90/180 degrees  projected offsets 0.00000000 1.15470054 1.63299316 0.00000000
+PASS same pose after substitution, H partners exchanged, relabelling leaves 4/4
+PASS single-station switch, touch drag, phone and desktop agreement
+PASS 49 raster centers max 0.3660 CSS px, 20 SVG endpoints max 0.0006 CSS px
+PASS rejected reflection.json for determinant
+PASS rejected fixed-hydrogens.json for nonminimal element pairing

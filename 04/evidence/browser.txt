@@ -1,0 +1,45 @@
+Edge 159.0.4402.72 node v20.20.2 playwright 1.62.1 platform darwin arm64
+file offline {"version":"WebGL 2.0 (OpenGL ES 3.0 Chromium)","shading":"WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)","depth":true,"antialias":true,"screen":[1280,800],"dpr":1,"pointerCoarse":false,"reduceMotion":false}
+split CHBrClF split 0 rmsd 1.15470054 min 1.15470054 ruler -
+view split viewport 1280 800 page 1280 800
+within-a CHBrClF split 0 rmsd 1.15470054 min 1.15470054 ruler 1.63299316
+rotated-a CHBrClF split 0 rmsd 1.16555716 min 1.15470054 ruler -
+rotated-b CHBrClF split 0 rmsd 1.18038817 min 1.15470054 ruler -
+dragged CHBrClF overlay 0 rmsd 1.18038817 min 1.15470054 ruler -
+camera CHBrClF overlay 0 rmsd 1.18038817 min 1.15470054 ruler -
+f-then-br CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler -
+br CHBrClF overlay 1 rmsd 1.15470054 min 1.15470054 ruler -
+twist CHBrClF overlay 1 rmsd 1.15470054 min 1.15470054 ruler -
+view prediction viewport 1280 800 page 1280 800
+aligned CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler -
+view aligned viewport 1280 800 page 1280 800
+measure-f CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler 1.63299316
+measure-h CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler 1.63299316
+end CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler -
+view end viewport 1280 800 page 1280 800
+hidden-h CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler 1.63299316
+back CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler -
+view back viewport 1280 800 page 1280 800
+half CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler -
+side CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler -
+view side viewport 1280 800 page 1280 800
+double CH2BrCl overlay 4 rmsd 0.00000000 min 0.00000000 ruler -
+view double viewport 1280 800 page 1280 800
+renamed CH2BrCl overlay 4 rmsd 0.00000000 min 0.00000000 ruler -
+english CH2BrCl overlay 4 rmsd 0.00000000 min 0.00000000 ruler -
+view proof-en viewport 1280 800 page 1280 800
+reset CHBrClF split 0 rmsd 1.15470054 min 1.15470054 ruler -
+local-http CHBrClF split 0 rmsd 1.15470054 min 1.15470054 ruler -
+loopback 8291 and file initial downloads identical
+exceptions 0 external requests 0
+file offline {"version":"WebGL 2.0 (OpenGL ES 3.0 Chromium)","shading":"WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)","depth":true,"antialias":true,"screen":[390,844],"dpr":1,"pointerCoarse":true,"reduceMotion":true}
+phone-b CHBrClF single 0 rmsd 1.15470054 min 1.15470054 ruler -
+view phone-b viewport 390 844 page 390 844
+phone-a CHBrClF single 0 rmsd 1.15470054 min 1.15470054 ruler -
+view phone-a viewport 390 844 page 390 844
+touch CHBrClF single 0 rmsd 1.20365009 min 1.15470054 ruler -
+phone-side CHBrClF overlay 2 rmsd 1.15470054 min 1.15470054 ruler -
+view phone-side viewport 390 844 page 390 844
+view phone-en-contrast viewport 390 844 page 390 844
+phone-double CH2BrCl overlay 4 rmsd 0.00000000 min 0.00000000 ruler -
+exceptions 0 external requests 0

@@ -1,0 +1,9 @@
+PASS aligned.json  5 raster centers max 0.0623 CSS px  4 SVG ends max 0.0006 CSS px
+PASS back.json  5 raster centers max 0.3660 CSS px  4 SVG ends max 0.0005 CSS px
+PASS double.json  5 raster centers max 0.0371 CSS px  0 SVG ends max 0.0000 CSS px
+PASS end.json  4 raster centers max 0.0458 CSS px  4 SVG ends max 0.0000 CSS px
+PASS phone-a.json  5 raster centers max 0.1829 CSS px  0 SVG ends max 0.0000 CSS px
+PASS phone-b.json  5 raster centers max 0.2071 CSS px  0 SVG ends max 0.0000 CSS px
+PASS phone-side.json  5 raster centers max 0.0829 CSS px  4 SVG ends max 0.0005 CSS px
+PASS side.json  5 raster centers max 0.0371 CSS px  4 SVG ends max 0.0003 CSS px
+PASS split.json  10 raster centers max 0.1110 CSS px  0 SVG ends max 0.0000 CSS px

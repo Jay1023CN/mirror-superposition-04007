@@ -1,0 +1,519 @@
+{
+  "task": "04007",
+  "weights": {
+    "V": 25,
+    "F": 30,
+    "Q": 45
+  },
+  "tolerance": 1e-05,
+  "rows": [
+    {
+      "id": "V1",
+      "requirements": [
+        "R1",
+        "R8"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "1280 × 800 打开初态。",
+        "en": "Open at 1280 × 800."
+      },
+      "pass_if": {
+        "zh-CN": "同屏可见 A、B 两台，各有 C 与四个带名末端，Br、Cl 不截断。每台可数四根键。",
+        "en": "Both stations fit. Each shows carbon, four labelled tips and four bonds. Br and Cl are uncut."
+      },
+      "counterexample": {
+        "zh-CN": "两台重叠或误把 Cl 标为 C。",
+        "en": "Panels overlap, or Cl reads as C."
+      },
+      "evidence": [
+        "evidence/figures/split.jpg",
+        "evidence/pixels/split.json"
+      ]
+    },
+    {
+      "id": "V2",
+      "requirements": [
+        "R1",
+        "R8"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "390 × 844 点 A、B、叠合，切换英文与高对比。",
+        "en": "At 390 × 844 tap A, B and Overlay. Switch to English and high contrast."
+      },
+      "pass_if": {
+        "zh-CN": "页面宽度不超过 390 CSS px。单台均能读出 Br、Cl，叠合后两种符号不同且保留元素名。",
+        "en": "Page width ≤ 390 CSS px. Br and Cl are legible on each station. Overlay retains names and distinct shapes."
+      },
+      "counterexample": {
+        "zh-CN": "只改球的颜色，或文字溢出。",
+        "en": "Colour-only contrast or clipped labels."
+      },
+      "evidence": [
+        "evidence/figures/phone-a.jpg",
+        "evidence/figures/phone-b.jpg",
+        "evidence/figures/phone-en-contrast.jpg",
+        "evidence/browser.txt"
+      ]
+    },
+    {
+      "id": "V3",
+      "requirements": [
+        "R1",
+        "R5"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "依次对准 Br、Cl，沿偏差看，再转 180°。",
+        "en": "Fit Br and Cl. Look end-on and turn 180°."
+      },
+      "pass_if": {
+        "zh-CN": "重叠处先见蓝色 F 中心，再见白色 H 中心。两个朝向均只显示前球的中心字样。",
+        "en": "The coincident center changes from blue F to white H. Each direction shows only the front label there."
+      },
+      "counterexample": {
+        "zh-CN": "按绘制顺序固定盖住同一颗球。",
+        "en": "A fixed drawing order keeps the same ball on top."
+      },
+      "evidence": [
+        "evidence/figures/end.jpg",
+        "evidence/figures/back.jpg",
+        "evidence/pixels/back.json"
+      ]
+    },
+    {
+      "id": "V4",
+      "requirements": [
+        "R3",
+        "R5"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "两键对齐后，在两种屏宽看叠合侧视。",
+        "en": "Inspect the fitted overlay from the side at both widths."
+      },
+      "pass_if": {
+        "zh-CN": "A 为虚轮廓，B 为有体积的实体，两条未合连线各带一个数值。标注框互不相交，距任一抓取中心大于 8 CSS px。",
+        "en": "A is outlined and B solid. Two mismatches have two labelled lines. Boxes do not intersect and clear each grab center by more than 8 CSS px."
+      },
+      "counterexample": {
+        "zh-CN": "只显示总分或标签盖住球心。",
+        "en": "Only a total score or a label over an atom center."
+      },
+      "evidence": [
+        "evidence/figures/side.jpg",
+        "evidence/figures/phone-side.jpg",
+        "evidence/pixels/phone-side.json"
+      ]
+    },
+    {
+      "id": "V5",
+      "requirements": [
+        "R1",
+        "R5",
+        "R8"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "由坐标和视图矩阵重投，和绘图区实测轮廓及标注线端点比较。",
+        "en": "Reproject from the recorded view and coordinates. Compare raster contours and connector endpoints."
+      },
+      "pass_if": {
+        "zh-CN": "九个固定视图中，逐个可测球心与线端的欧氏偏差均 ≤ 2 CSS px。",
+        "en": "Every measurable center and line endpoint in the nine prescribed views is within 2 CSS px in Euclidean distance."
+      },
+      "counterexample": {
+        "zh-CN": "只比较导出里两份坐标，漏掉整层渲染错位。",
+        "en": "Comparing two exported arrays alone misses a displaced render layer."
+      },
+      "evidence": [
+        "projection.py",
+        "read-pixels.js",
+        "evidence/projection.txt"
+      ]
+    },
+    {
+      "id": "F1",
+      "requirements": [
+        "R8"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "断网打开文件，再经本机 8291 打开。切换中英文并导出。",
+        "en": "Open the file offline and via port 8291. Change language and export."
+      },
+      "pass_if": {
+        "zh-CN": "两种入口均可操作，页面异常与外部请求为零，初态下载的数值和元素一致。切换语言保留姿态。",
+        "en": "Both launch paths work with zero page exceptions and external requests. Initial numbers and elements agree. Language changes preserve pose."
+      },
+      "counterexample": {
+        "zh-CN": "本地入口空白，或切换语言清空实验。",
+        "en": "Blank file view or a language switch resets the experiment."
+      },
+      "evidence": [
+        "evidence/browser.txt",
+        "evidence/poses/local-http.json",
+        "evidence/poses/split.json",
+        "evidence/poses/english.json",
+        "evidence/figures/proof-en.jpg"
+      ]
+    },
+    {
+      "id": "F2",
+      "requirements": [
+        "R2"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "分别拖动 A、B。窄屏触摸拖动 B。",
+        "en": "Drag A and B individually, then touch-drag B on a small screen."
+      },
+      "pass_if": {
+        "zh-CN": "每次被拖一台的旋转改变，另一台及相机保持原数值。",
+        "en": "Each drag changes the selected rotation, leaving the other one and the view unchanged."
+      },
+      "counterexample": {
+        "zh-CN": "转模型实际改了相机。",
+        "en": "A model drag moves the camera instead."
+      },
+      "evidence": [
+        "evidence/poses/rotated-a.json",
+        "evidence/poses/rotated-b.json",
+        "evidence/poses/touch.json"
+      ]
+    },
+    {
+      "id": "F3",
+      "requirements": [
+        "R3",
+        "R4"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "量 A 上 Br 到 Cl，拖动 B 中心碳到 A。双键配准后分别点 F、H 行。",
+        "en": "Measure A Br to Cl and drag B carbon to A. After fitting, inspect the F and H rows separately."
+      },
+      "pass_if": {
+        "zh-CN": "叠合共用原点，拖动前后姿态不变。三次下载分别记 A.Br–A.Cl、A.F–B.F、A.H–B.H，遮挡点仍可列表选择。",
+        "en": "Overlay shares the origin without changing poses. Measurements identify A.Br–A.Cl, A.F–B.F and A.H–B.H. Hidden tips remain selectable."
+      },
+      "counterexample": {
+        "zh-CN": "把两个台面之间的屏幕距离计入测量。",
+        "en": "Ruler includes the station spacing."
+      },
+      "evidence": [
+        "evidence/poses/within-a.json",
+        "evidence/poses/dragged.json",
+        "evidence/poses/measure-f.json",
+        "evidence/poses/measure-h.json",
+        "evidence/poses/hidden-h.json",
+        "evidence/interaction.mp4"
+      ]
+    },
+    {
+      "id": "F4",
+      "requirements": [
+        "R2",
+        "R3"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "固定 Br，聚焦台面按一次左方向键，再固定 Cl。重做时换 F、Br 的顺序。",
+        "en": "Fix Br, press Left once on the stage, then fix Cl. Repeat using F then Br."
+      },
+      "pass_if": {
+        "zh-CN": "按键使 B 改变 5°，首键仍合。第二根锁定后能读出两个不同的指定约束。换序可重复。",
+        "en": "B turns 5° about the retained bond. Both requested constraints are recorded after the second fit. A different order works."
+      },
+      "counterexample": {
+        "zh-CN": "第二步整体跳回默认姿态，忽略选择。",
+        "en": "The second step discards the selected anchors."
+      },
+      "evidence": [
+        "evidence/poses/br.json",
+        "evidence/poses/twist.json",
+        "evidence/poses/aligned.json",
+        "evidence/poses/f-then-br.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "requirements": [
+        "R2",
+        "R5"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "拖动联动相机，再在两键配准后做端视、侧视、背转。",
+        "en": "Drag the linked camera, then inspect end, side and back views after registration."
+      },
+      "pass_if": {
+        "zh-CN": "观察方向改变。每次仅转相机时，两组世界坐标、配对槽、逐点三维距离和重合数不变。",
+        "en": "Viewing direction changes while both world clouds, assigned slots, 3D distances and count remain invariant."
+      },
+      "counterexample": {
+        "zh-CN": "转到背面后自动换位或误差清零。",
+        "en": "Back view swaps partners or clears errors."
+      },
+      "evidence": [
+        "evidence/poses/camera.json",
+        "evidence/poses/end.json",
+        "evidence/poses/back.json",
+        "evidence/poses/side.json"
+      ]
+    },
+    {
+      "id": "F6",
+      "requirements": [
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "两组样本分别预测。双氢对照中换 B 编号，再重置。",
+        "en": "Predict on each specimen, swap the B hydrogen labels and reset."
+      },
+      "pass_if": {
+        "zh-CN": "预测后才显示依据。换号只改显示名。重置恢复原始坐标、元素、槽位配对、无约束与空测距。",
+        "en": "Reveal reasoning after a prediction. Relabelling changes display identifiers only. Reset restores the original coordinates, elements, pairs, no locks and no measurement."
+      },
+      "counterexample": {
+        "zh-CN": "重置后仍显示 H₂ 或沿用交换配对。",
+        "en": "H₂ or swapped partners remain after reset."
+      },
+      "evidence": [
+        "evidence/figures/prediction.jpg",
+        "evidence/poses/double.json",
+        "evidence/poses/renamed.json",
+        "evidence/poses/reset.json"
+      ]
+    },
+    {
+      "id": "Q1",
+      "requirements": [
+        "R1"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "从输入重新生成两台初态，读出导出坐标。",
+        "en": "Rebuild both initial stations and read the export."
+      },
+      "pass_if": {
+        "zh-CN": "单台 5 点 4 键，C=(0,0,0)，四根键长均为 1，六组键角余弦均为 −1/3。B 初态仅 x 反号。",
+        "en": "Five nodes, four bonds, carbon at zero, four lengths of 1 and six angle cosines of −1/3. Only x changes sign in B."
+      },
+      "counterexample": {
+        "zh-CN": "镜像时把全部三轴取反。",
+        "en": "Inverting every coordinate."
+      },
+      "evidence": [
+        "evidence/poses/split.json",
+        "graph.py",
+        "evidence/graphs.txt"
+      ]
+    },
+    {
+      "id": "Q2",
+      "requirements": [
+        "R2",
+        "R8"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "对任意稳定姿态重算坐标、矩阵和全部点对距离。",
+        "en": "Recover coordinates, matrices and all internal distances for any settled pose."
+      },
+      "pass_if": {
+        "zh-CN": "四元数范数 1，RᵀR=I，det R=+1。Rp₀ 与各点坐标逐分量一致。每台 10 个点对距离都守恒。",
+        "en": "Unit quaternions, RᵀR=I and det R=+1. Rp₀ reproduces each component. All ten pair distances per station are invariant."
+      },
+      "counterexample": {
+        "zh-CN": "允许缩放、剪切或把镜像乘进旋转。",
+        "en": "Scaling, shear or a reflection inside a pose."
+      },
+      "evidence": [
+        "check.py",
+        "evidence/poses/rotated-b.json",
+        "evidence/geometry.txt"
+      ]
+    },
+    {
+      "id": "Q3",
+      "requirements": [
+        "R6",
+        "R7"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "按 br、cl、f、h 槽位，用前三点分别减末点，再求三重积。",
+        "en": "Subtract the last point from the first three in br, cl, f, h slot order. Take the triple product."
+      },
+      "pass_if": {
+        "zh-CN": "A 为 +3.07920144，B 为 −3.07920144。刚体旋转、改显示编号和替换元素都不改固定槽的符号。",
+        "en": "A gives +3.07920144 and B −3.07920144. Rotation, relabelling and element substitution preserve the fixed-slot signs."
+      },
+      "counterexample": {
+        "zh-CN": "只报绝对值，或因 H 换号而悄悄改槽序。",
+        "en": "Taking absolute values or reordering slots by H number."
+      },
+      "evidence": [
+        "evidence/poses/aligned.json",
+        "evidence/poses/renamed.json",
+        "evidence/geometry.txt"
+      ]
+    },
+    {
+      "id": "Q4",
+      "requirements": [
+        "R3",
+        "R4"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "重置，对准 Br、Cl，检查 B 旋转和四个偏差。",
+        "en": "Reset and fit Br then Cl. Inspect B and its four offsets."
+      },
+      "pass_if": {
+        "zh-CN": "B 的姿态矩阵将镜件的 (x,y,z) 变为 (−x,z,y)。按上述顺序的偏差为 0、0、√(8/3)、√(8/3)，两次单查也为 √(8/3)。",
+        "en": "B maps mirror coordinates (x,y,z) to (−x,z,y). Ordered offsets are 0, 0, √(8/3), √(8/3). Both individual readings equal √(8/3)."
+      },
+      "counterexample": {
+        "zh-CN": "按同一顶点位置把 F 和 H 错配。",
+        "en": "Matching F with H by position."
+      },
+      "evidence": [
+        "evidence/poses/aligned.json",
+        "evidence/poses/measure-f.json",
+        "evidence/poses/measure-h.json"
+      ]
+    },
+    {
+      "id": "Q5",
+      "requirements": [
+        "R5"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "记 d=√(8/3)，读 F 和 H 两对在 0°、45°、90° 和端视背面的量。",
+        "en": "Set d=√(8/3). Read both F and H at 0°, 45°, 90° and the reverse of 0°."
+      },
+      "pass_if": {
+        "zh-CN": "投影依次 0、d/√2、d、0。纵深为 d、d/√2、0、d。三维均为 d，始终 2/4。",
+        "en": "Projected offsets are 0, d/√2, d, 0. Depth offsets are d, d/√2, 0, d. Spatial distances stay d. Count stays 2/4."
+      },
+      "counterexample": {
+        "zh-CN": "把同一像素误判成三维重合。",
+        "en": "A shared pixel counts as a spatial match."
+      },
+      "evidence": [
+        "evidence/poses/end.json",
+        "evidence/poses/half.json",
+        "evidence/poses/side.json",
+        "evidence/poses/back.json"
+      ]
+    },
+    {
+      "id": "Q6",
+      "requirements": [
+        "R6"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "保持 Q4 姿态换双氢，独立枚举同元素双射并重编号。",
+        "en": "Keep the Q4 pose, switch to two H atoms, enumerate element bijections, relabel."
+      },
+      "pass_if": {
+        "zh-CN": "按 A 槽顺序的 B 槽为 br、cl、h、f。四个距离均为 0，换号前后都为 4/4。",
+        "en": "A slot order maps to B slots br, cl, h, f. All four distances are zero and remain 4/4 across the label change."
+      },
+      "counterexample": {
+        "zh-CN": "逐行最近点复用同一颗氢。",
+        "en": "Both rows use the same nearest H atom."
+      },
+      "evidence": [
+        "evidence/poses/double.json",
+        "evidence/poses/renamed.json"
+      ]
+    },
+    {
+      "id": "Q7",
+      "requirements": [
+        "R7"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "在初态、锁 Br、再转动、锁两键和双氢状态，比较当前 RMSD 与全局最小值。",
+        "en": "Compare current and attainable RMSD initially, after first fit, twist, second fit and H substitution."
+      },
+      "pass_if": {
+        "zh-CN": "前四个指定状态 RMSD 及下限均为 √(4/3)，全合不可达。双氢正确配对在 Q4 姿态达到 0。仅按原槽仍为 √(4/3)。",
+        "en": "In the first four prescribed states RMSD and its floor are √(4/3). No perfect fit exists. At the Q4 pose the control attains zero, while pairing by original slot leaves √(4/3)."
+      },
+      "counterexample": {
+        "zh-CN": "把一次没对准当作不存在可行姿态。",
+        "en": "One failed pose is taken as proof of impossibility."
+      },
+      "evidence": [
+        "evidence/figures/proof-en.jpg",
+        "evidence/poses/br.json",
+        "evidence/poses/twist.json",
+        "evidence/poses/double.json"
+      ]
+    },
+    {
+      "id": "Q8",
+      "requirements": [
+        "R3",
+        "R5",
+        "R8"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "另取已转动的 A、B，先定 F 再定 Br。检查导出与测量。",
+        "en": "Start with rotated A and B. Fix F then Br and check the export."
+      },
+      "pass_if": {
+        "zh-CN": "F、Br 均合，Cl、H 均差 √(8/3)。每行投影²加纵深²等于三维偏差²，三位小数显示误差 ≤ 0.000501。",
+        "en": "F and Br coincide, Cl and H each miss by √(8/3). Each squared spatial offset equals the sum of squared screen and depth components. Three-decimal readouts agree within 0.000501."
+      },
+      "counterexample": {
+        "zh-CN": "只为默认的两键顺序写死答案。",
+        "en": "A hard-coded default alignment."
+      },
+      "evidence": [
+        "evidence/poses/f-then-br.json",
+        "evidence/pixels/side.json",
+        "evidence/projection.txt"
+      ]
+    },
+    {
+      "id": "Q9",
+      "requirements": [
+        "R2",
+        "R6",
+        "R8"
+      ],
+      "points": 5,
+      "action": {
+        "zh-CN": "将两份错误样本与未修改的真实下载送入同一复算器。",
+        "en": "Feed both negative controls and intact downloads to the same independent verifier."
+      },
+      "pass_if": {
+        "zh-CN": "真实下载通过。反射因 det=−1 被拒，锁死氢编号因误差平方和 16/3 高于可达的 0 被拒。",
+        "en": "Intact files pass. Reject the reflection for det=−1 and the fixed H mapping for a cost of 16/3 when zero is attainable."
+      },
+      "counterexample": {
+        "zh-CN": "只看文件名或 4/4 字样就给分。",
+        "en": "Grading the name or the 4/4 label alone."
+      },
+      "evidence": [
+        "controls/reflection.json",
+        "controls/fixed-hydrogens.json",
+        "evidence/rejections.txt",
+        "check.py"
+      ]
+    }
+  ]
+}
